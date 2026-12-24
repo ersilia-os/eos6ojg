@@ -1,0 +1,158 @@
+{
+  "eos_id": "eos6ojg",
+  "slug": "antibioticdb-similarity-matches",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "ml_task": "classification",
+  "status": "partial",
+  "caveat": "The stored file has only the positives, 2,147 structures from AntibioticDB. The negatives were 2,312,495 structures from ChEMBL 35, linked and not stored. Known antibiotics were not removed from them, so many positives are also among the negatives.",
+  "licence_note": "NOASSERTION is kept from the October record. AntibioticDB's terms only allow non-commercial use and limit copying; this waits for the licence step. ChEMBL is CC BY-SA 3.0.",
+  "label_origin": "membership",
+  "negatives": "borrowed",
+  "training_subset": "full",
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "scaff_class",
+      "status": "extracted",
+      "file": "data/scaff_class.csv",
+      "n_rows": 2147,
+      "n_positives": 2147,
+      "label_type": "binary",
+      "label_rule": "1: listed in AntibioticDB; the 0s (ChEMBL 35) are not stored",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://github.com/ersilia-os/eos6ojg/blob/439a196e70e01fab0f1816c3eb50ade1a44bb5fa/model/checkpoints/ADB_all_found_smiles.csv",
+      "source_key": "column smiles",
+      "dataset_url": "https://www.antibioticdb.com/",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "December 2026 review: stored file equals the file in the model, row by row",
+      "confidence": "high",
+      "note": "AntibioticDB downloaded on 21 July 2025. All 2,147 were used for the final model."
+    },
+    {
+      "name": "num_sim_0_3_all",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Number of molecules in the full reference list with a similarity of 0.3 or more; nothing fitted."
+    },
+    {
+      "name": "num_sim_0_5_all",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Number of molecules in the full reference list with a similarity of 0.5 or more; nothing fitted."
+    },
+    {
+      "name": "num_sim_0_7_all",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Number of molecules in the full reference list with a similarity of 0.7 or more; nothing fitted."
+    },
+    {
+      "name": "num_sim_0_9_all",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Number of molecules in the full reference list with a similarity of 0.9 or more; nothing fitted."
+    },
+    {
+      "name": "num_sim_1_0_all",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Number of molecules in the full reference list with a similarity of 1.0 or more; nothing fitted."
+    },
+    {
+      "name": "num_sim_0_3_subset",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Number of molecules in the selected reference list with a similarity of 0.3 or more; nothing fitted."
+    },
+    {
+      "name": "num_sim_0_5_subset",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Number of molecules in the selected reference list with a similarity of 0.5 or more; nothing fitted."
+    },
+    {
+      "name": "num_sim_0_7_subset",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Number of molecules in the selected reference list with a similarity of 0.7 or more; nothing fitted."
+    },
+    {
+      "name": "num_sim_0_9_subset",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Number of molecules in the selected reference list with a similarity of 0.9 or more; nothing fitted."
+    },
+    {
+      "name": "num_sim_1_0_subset",
+      "status": "derived",
+      "reason_code": "aggregate",
+      "reason": "Number of molecules in the selected reference list with a similarity of 1.0 or more; nothing fitted."
+    }
+  ],
+  "libraries": [
+    {
+      "name": "chembl-35-negatives",
+      "status": "pointer",
+      "dataset_role": "fine-tuning",
+      "dataset": "ChEMBL 35 structures below 1,000 Da, used as the negative class of scaff_class",
+      "n_compounds": 2312495,
+      "label_type": "none",
+      "reason_code": "not_yet_stored",
+      "reason": "ChEMBL 35 is public and can be stored, but it was not collected.",
+      "dataset_url": "https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_35/",
+      "data_license": "CC-BY-SA-3.0",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms",
+      "evidence": "October 2026 record: 03_preprocess_background.py and 05_fit_model.py use the whole release; the class counts in model.joblib are 2,312,495 and 2,147 (read without loading it)",
+      "confidence": "high",
+      "note": "At least 484 of the AntibioticDB structures are also in ChEMBL 35 (counted in the first part of the file).",
+      "training_subset": "none",
+      "data_match": "none"
+    },
+    {
+      "name": "antibioticdb-full",
+      "status": "pointer",
+      "dataset_role": "search-library",
+      "dataset": "AntibioticDB structures prepared for the similarity search",
+      "n_compounds": 2138,
+      "label_type": "none",
+      "reason_code": "in_checkpoints",
+      "reason": "The list is part of the model, in model/checkpoints.",
+      "dataset_url": "https://github.com/ersilia-os/eos6ojg/blob/439a196e70e01fab0f1816c3eb50ade1a44bb5fa/model/checkpoints/fpsim2_database_smiles.csv",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "December 2026 review of model/checkpoints",
+      "confidence": "high",
+      "training_subset": "none",
+      "data_match": "none",
+      "label_origin": "none"
+    },
+    {
+      "name": "antibioticdb-selected",
+      "status": "pointer",
+      "dataset_role": "search-library",
+      "dataset": "Selected AntibioticDB structures prepared for the similarity search",
+      "n_compounds": 253,
+      "label_type": "none",
+      "reason_code": "in_checkpoints",
+      "reason": "The list is part of the model, in model/checkpoints.",
+      "dataset_url": "https://github.com/ersilia-os/eos6ojg/blob/439a196e70e01fab0f1816c3eb50ade1a44bb5fa/model/checkpoints/fpsim2_database_smiles_subset.csv",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "December 2026 review of model/checkpoints",
+      "confidence": "high",
+      "training_subset": "none",
+      "data_match": "none",
+      "label_origin": "none"
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and tables)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
